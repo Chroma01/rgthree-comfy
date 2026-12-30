@@ -75,7 +75,10 @@ export abstract class BaseFastGroupsModeChanger extends RgthreeBaseVirtualNode {
     this.properties[PROPERTY_MATCH_COLORS] = "";
     this.properties[PROPERTY_MATCH_TITLE] = "";
     this.properties[PROPERTY_SHOW_NAV] = true;
-    this.properties[PROPERTY_SHOW_ALL_GRAPHS] = true;
+    // LAURI-PATCH: default to per-tab group lists. Upstream's true merges the
+    // groups of EVERY workflow tab into each bypasser, which inflates the list
+    // whenever another tab has more groups. (Lauri 30.12.2026)
+    this.properties[PROPERTY_SHOW_ALL_GRAPHS] = false;
     this.properties[PROPERTY_SORT] = "position";
     this.properties[PROPERTY_SORT_CUSTOM_ALPHA] = "";
     this.properties[PROPERTY_RESTRICTION] = "default";
@@ -230,8 +233,17 @@ export abstract class BaseFastGroupsModeChanger extends RgthreeBaseVirtualNode {
     }
 
     // Everything should now be in order, so let's remove all remaining widgets.
+    let removed = false;
     while ((this.widgets || [])[index]) {
       this.removeWidget(index++);
+      removed = true;
+    }
+    // LAURI-PATCH: upstream only calls setSize when ADDING widgets, so a node
+    // that once grew for a bigger group list never shrinks back when switching
+    // workflow tabs. Re-fit the node whenever the list got shorter. (Lauri 30.12.2026)
+    if (removed) {
+      this.setSize(this.computeSize());
+      this.setDirtyCanvas(true, false);
     }
   }
 
