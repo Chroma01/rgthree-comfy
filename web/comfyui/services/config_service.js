@@ -1,6 +1,9 @@
-import { rgthreeConfig } from "../../../rgthree/config.js";
-import { getObjectValue, setObjectValue } from "../../../rgthree/common/shared_utils.js";
-import { rgthreeApi } from "../../../rgthree/common/rgthree_api.js";
+// LAURI-PATCH: must target core's /api mirror — from /rgthree/comfyui/services/
+// this relative specifier lands on bare /rgthree/config.js, which core
+// deprecation-warns; the api/ hop lands on /api/rgthree/config.js.
+import { rgthreeConfig } from "../../../api/rgthree/config.js";
+import { getObjectValue, setObjectValue } from "../../../api/rgthree/common/shared_utils.js";
+import { rgthreeApi } from "../../../api/rgthree/common/rgthree_api.js";
 class ConfigService extends EventTarget {
     getConfigValue(key, def) {
         return getObjectValue(rgthreeConfig, key, def);

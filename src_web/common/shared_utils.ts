@@ -543,7 +543,7 @@ export class Broadcaster<OutPayload extends {}, InPayload extends {}> extends Ev
   openWindowAndWaitForMessage(rgthreePath: string, windowName?: string) {
     const id = this.getId();
     this.queue[id] = getResolver();
-    const win = window.open(`/rgthree/${rgthreePath}#broadcastLoadMsgId=${id}`, windowName);
+    const win = window.open(`/api/rgthree/${rgthreePath}#broadcastLoadMsgId=${id}`, windowName);
     return {window: win, promise: this.queue[id]!.promise};
   }
 

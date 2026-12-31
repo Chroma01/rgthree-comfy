@@ -1,11 +1,11 @@
-import { RgthreeDialog } from "../../rgthree/common/dialog.js";
-import { createElement as $el, empty, appendChildren, getClosestOrSelf, query, queryAll, setAttributes, } from "../../rgthree/common/utils_dom.js";
-import { logoCivitai, link, pencilColored, diskColored, dotdotdot, play, pause, volumeHigh, volumeMute, } from "../../rgthree/common/media/svgs.js";
-import { CHECKPOINT_INFO_SERVICE, LORA_INFO_SERVICE } from "../../rgthree/common/model_info_service.js";
+import { RgthreeDialog } from "../../api/rgthree/common/dialog.js";
+import { createElement as $el, empty, appendChildren, getClosestOrSelf, query, queryAll, setAttributes, } from "../../api/rgthree/common/utils_dom.js";
+import { logoCivitai, link, pencilColored, diskColored, dotdotdot, play, pause, volumeHigh, volumeMute, } from "../../api/rgthree/common/media/svgs.js";
+import { CHECKPOINT_INFO_SERVICE, LORA_INFO_SERVICE } from "../../api/rgthree/common/model_info_service.js";
 import { SERVICE as CONFIG_SERVICE } from "./services/config_service.js";
 import { rgthree } from "./rgthree.js";
-import { MenuButton } from "../../rgthree/common/menu.js";
-import { generateId, injectCss } from "../../rgthree/common/shared_utils.js";
+import { MenuButton } from "../../api/rgthree/common/menu.js";
+import { generateId, injectCss } from "../../api/rgthree/common/shared_utils.js";
 class RgthreeInfoDialog extends RgthreeDialog {
     constructor(file) {
         const dialogOptions = {
