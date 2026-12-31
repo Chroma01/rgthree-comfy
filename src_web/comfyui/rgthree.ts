@@ -56,7 +56,12 @@ let GLOBAL_LOG_LEVEL = LogLevel.ERROR;
 const apiURL = api.apiURL;
 api.apiURL = function (route: string): string {
   if (route.includes("rgthree/")) {
-    return (this.api_base + "/" + route).replace(/\/\//g, "/");
+    // LAURI-PATCH: core >=0.43 mirrors every custom route under /api and
+    // deprecation-logs unprefixed hits. Force the /api mirror no matter how
+    // the frontend's api_base happens to be set.
+    const base = (this.api_base ?? "").replace(/\/+$/, "");
+    const apiBase = /\/api$/.test(base) ? base : base + "/api";
+    return apiBase + "/" + route;
   }
   return apiURL.apply(this, arguments as any);
 };
@@ -730,7 +735,7 @@ class Rgthree extends EventTarget {
             LogLevel.WARN,
             `The workflow you've loaded has corrupt linking data. Open ${
               new URL(location.href).origin
-            }/rgthree/link_fixer to try to fix.`,
+            }/api/rgthree/link_fixer to try to fix.`,
           );
           console[n]?.(...v);
           if (CONFIG_SERVICE.getConfigValue("features.show_alerts_for_corrupt_workflows")) {
@@ -742,11 +747,11 @@ class Rgthree extends EventTarget {
               actions: [
                 {
                   label: "Open fixer",
-                  href: "/rgthree/link_fixer",
+                  href: "/api/rgthree/link_fixer",
                 },
                 {
                   label: "Fix in place",
-                  href: "/rgthree/link_fixer",
+                  href: "/api/rgthree/link_fixer",
                   callback: (event) => {
                     event.stopPropagation();
                     event.preventDefault();

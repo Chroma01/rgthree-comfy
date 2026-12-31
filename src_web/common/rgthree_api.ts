@@ -48,7 +48,12 @@ class RgthreeApi {
         baseUrl = parts.map(() => "../").join("") + "rgthree/api";
       }
     }
-    this.baseUrl = baseUrl || "./rgthree/api";
+    // LAURI-PATCH: the default baseUrl must go through core's /api mirror —
+    // core >=0.43 logs a deprecation warning for every hit on a custom node's
+    // unprefixed route. The relative form still resolves correctly under
+    // whatever sub-path ComfyUI is mounted at, and rgthree's own pages pass
+    // their own relative base explicitly above.
+    this.baseUrl = baseUrl || "./api/rgthree/api";
 
     // Calculate the comfyUI api base path by checkin gif we're on an rgthree independant page (as
     // we'll always use '/rgthree/' prefix) and, if so, assume the path before `/rgthree/` is the

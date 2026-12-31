@@ -14,7 +14,9 @@ export async function logoRgthreeAsync(): Promise<string> {
       baseUrl = parts.map(() => "../").join("") + "rgthree";
     }
   }
-  baseUrl = baseUrl || "./rgthree";
+  // LAURI-PATCH: default logo base must ride core's /api mirror too — the
+  // unprefixed /rgthree/logo_markup.svg hit logs a deprecation warning.
+  baseUrl = baseUrl || "./api/rgthree";
   return fetch(`${baseUrl}/logo_markup.svg?fg=currentColor&cssClass=rgthree-logo&w=auto&h=auto`)
     .then((r) => r.text())
     .then((t) => {
