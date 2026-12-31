@@ -1,4 +1,4 @@
-import { api } from "../../scripts/api.js";
+import { api } from "/scripts/api.js";
 import { getResolver } from "./shared_utils.js";
 import { LOGGER } from "../comfyui/services/logger_service.js";
 export class PromptExecution {
